@@ -307,6 +307,120 @@ body.ad-busy .wrap,body.ad-busy .overlay{pointer-events:none}
 .toast.bad{background:linear-gradient(135deg,var(--red),#ff7a3d);color:#fff}
 @keyframes toastIn{from{transform:translate(-50%,40px);opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ================= REFORMA: telas de jogo ================= */
+.gclue{display:flex;gap:8px;align-items:flex-start;background:#e3f4ff;color:#2b2140;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.35}
+.gclue b{white-space:nowrap}
+html,body{height:100%;min-height:0;overflow:hidden}
+body{background-attachment:scroll}
+.screen{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 12px);animation:scrIn .4s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes scrIn{from{opacity:0;transform:translateY(18px) scale(.985)}}
+.grow{flex:1}
+.icon-btn{height:40px;flex:none}
+.icon-btn svg{width:20px;height:20px}
+
+/* menu */
+.menu .mtop{display:flex;align-items:center;gap:8px;max-width:1100px;width:100%;margin:0 auto}
+.menu .mcenter{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,22px);text-align:center;overflow:auto}
+.menu .keyhole{width:clamp(56px,10vh,90px);height:clamp(56px,10vh,90px);border-radius:50%;background:radial-gradient(circle,var(--gold),#c07f00);display:grid;place-items:center;box-shadow:0 0 50px rgba(255,201,60,.6);animation:swing 2.2s ease-in-out infinite;flex:none}
+.menu .keyhole svg{width:50%;height:50%}
+@keyframes swing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.menu .brand{font-size:clamp(40px,min(11vw,11vh),96px);flex-direction:column;align-items:center;gap:0;line-height:.9}
+.menu .tag{max-width:36ch;margin:0;font-size:clamp(13px,1.8vh,16px)}
+.mbtns{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:min(420px,100%)}
+.btn.big{justify-content:space-between;font-size:clamp(17px,2.4vh,21px);padding:clamp(12px,2vh,18px) 22px;border-radius:16px}
+.btn.big small{font-family:var(--mono);font-size:12px;font-weight:600;opacity:.85}
+.btn.big.daily{background:linear-gradient(135deg,rgba(255,201,60,.22),rgba(255,138,61,.18));border-color:rgba(255,201,60,.55);color:var(--gold)}
+.mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mrow .btn{justify-content:center;font-size:13px;padding:10px 6px;text-align:center}
+.btn.bonus{align-self:center;font-size:13px;padding:8px 14px;border-color:rgba(255,201,60,.5);color:var(--gold)}
+
+/* telas secundárias */
+.sbar{display:flex;align-items:center;gap:12px;max-width:900px;width:100%;margin:0 auto}
+.stitle{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(24px,4vh,34px);letter-spacing:.04em;color:var(--gold);text-shadow:0 0 14px rgba(255,201,60,.45)}
+.sub .mp-sub{max-width:900px;width:100%;margin:0 auto;text-align:left}
+.scroll{flex:1;min-height:0;overflow:auto;max-width:900px;width:100%;margin:0 auto;padding:4px 2px 20px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.lvl{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:18px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(123,108,255,.25),rgba(30,22,72,.7));transition:transform .15s,box-shadow .2s}
+.lvl:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(70,227,255,.25)}
+.lvl b{font-family:var(--display);font-weight:400;font-size:28px;letter-spacing:.03em}
+.lvl span{color:var(--muted);font-size:13.5px}
+.lvl .mini-board{display:grid;gap:2px;width:64px;height:64px;padding:3px;border-radius:6px;background:#2b2140}
+.lvl .mini-board i{background:#ecc896;border-radius:1px}
+.lvl .rw{font-family:var(--mono);color:var(--gold);font-size:13px;display:inline-flex;align-items:center;gap:5px}
+.lvl .rw .coin{width:14px;height:14px}
+.gl-title{margin:18px 0 10px;font-size:16px;color:var(--cyan)}
+.gl-grid{padding:0}
+.how-cta{display:flex;justify-content:center;margin-top:20px}
+
+/* tela do jogo */
+.gbar{display:flex;align-items:center;gap:10px;flex:none}
+.gtitle{flex:1;min-width:0}
+.gtitle h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(18px,2.8vh,24px);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gtitle .kicker{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gbar .meta{font-family:var(--mono);font-size:12.5px;color:var(--cyan);background:rgba(70,227,255,.1);padding:4px 10px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gbar .stat{padding:5px 10px 5px 6px;font-size:14px}
+.gbody{flex:1;min-height:0;display:grid;gap:14px}
+.stage{min-height:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.stage .flavor{margin:0;text-align:center;font-size:13.5px;max-width:60ch}
+.boardwrap{width:var(--bw,320px);max-width:none;flex:none}
+.panel{min-height:0;min-width:0;display:flex;flex-direction:column;gap:10px;overflow:auto;padding:2px 2px 6px}
+.panel>*{flex:none}
+.stage{overflow:hidden}
+.focus{display:flex;gap:12px;align-items:center;background:#fffdf7;color:#2b2140;border-radius:14px;padding:10px 12px;box-shadow:0 10px 26px rgba(0,0,0,.35);min-height:76px;animation:focusIn .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes focusIn{from{transform:translateY(8px) scale(.97);opacity:.4}}
+.focus .ph{width:56px;height:56px;flex:none;border-radius:10px;overflow:hidden;border:2px solid #2b2140;position:relative;background:var(--c)}
+.focus .ph svg{width:100%;height:100%;display:block}
+.focus .tx{flex:1;min-width:0}
+.focus .nm{font-family:var(--display);font-size:19px;line-height:1.05;border-bottom:3px solid var(--c);display:inline-block}
+.focus p{margin:4px 0 0;font-size:15px;line-height:1.35}
+.focus p b{font-weight:800;box-shadow:inset 0 -.5em 0 var(--c)}
+.focus .use{flex:none;border:2px solid #2b2140;background:transparent;color:#2b2140;border-radius:10px;padding:6px 8px;font-weight:800;font-size:12px}
+.focus .use[aria-pressed="true"]{background:#2fae66;border-color:#2fae66;color:#fff}
+.focus.victim{background:#ffe8ee}
+.focus.marking{background:#ffe1ea}
+.focus .xx{position:absolute;inset:0}
+.focus .xx::before,.focus .xx::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:4px;margin-top:-2px;background:var(--red);border-radius:3px;transform:rotate(40deg)}
+.focus .xx::after{transform:rotate(-40deg)}
+.tray{margin:0;gap:6px}
+.chip{padding:3px 11px 3px 3px;font-size:13px}
+.chip .dot{width:32px;height:32px}
+.actions{margin:0;display:grid;grid-template-columns:repeat(4,auto);gap:8px;justify-content:start}
+.actions .btn{padding:10px 12px;justify-content:center}
+#markBtn .xic{color:var(--red);font-weight:900}
+#markBtn[aria-pressed="true"]{background:#ffe1ea;color:#2b2140;border-color:var(--red)}
+.cardsbtn{align-self:flex-start;font-size:13px;padding:9px 14px}
+.cbhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cbhead b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--gold);letter-spacing:.04em}
+.cards{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px 10px}
+.card .nm{font-size:18px}
+.card .st{font-size:13px}
+.legend{margin-top:10px}
+.card.sel{outline:3px solid var(--gold);outline-offset:3px}
+
+/* deitado (computador, celular deitado): tabuleiro à esquerda, painel à direita */
+@media (min-aspect-ratio:1/1){
+  .gbody{grid-template-columns:var(--sw,auto) minmax(260px,560px);justify-content:center}
+  .cardsbtn,#cardsClose{display:none}
+  .cardsbox{display:block}
+}
+/* em pé (celular): tabuleiro em cima, painel embaixo, depoimentos em gaveta */
+@media (max-aspect-ratio:1/1){
+  .gbody{grid-template-rows:auto minmax(0,1fr)}
+  .stage .flavor{display:none}
+  .cardsbox{display:none}
+  .cardsbox.open{display:block;position:fixed;left:0;right:0;bottom:0;max-height:78vh;overflow:auto;z-index:40;background:linear-gradient(180deg,#241a5a,#140e38);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 18px);box-shadow:0 -20px 60px rgba(0,0,0,.6);animation:sheetIn .35s cubic-bezier(.2,1.2,.4,1)}
+  @keyframes sheetIn{from{transform:translateY(100%)}}
+  .actions{grid-template-columns:repeat(4,1fr)}
+  .actions .btn{font-size:13px;padding:10px 6px}
+}
+@media (max-height:520px){
+  .gbar .kicker{display:none}
+  .stage .flavor{display:none}
+  .focus{min-height:0;padding:8px}
+  .focus .ph{width:44px;height:44px}
+}
+body.ad-busy .screen{pointer-events:none}
 </style>
 </head>
 <body>
@@ -314,98 +428,102 @@ body.ad-busy .wrap,body.ad-busy .overlay{pointer-events:none}
 <div id="flash" aria-hidden="true"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<div class="splash" id="splash">
-  <div class="inner">
-    <div class="keyhole"><svg viewBox="0 0 24 24" fill="#2a1500"><circle cx="12" cy="9" r="4"/><path d="M10 11h4l1.5 9h-7z"/></svg></div>
-    <h2>MANSÃO<span>SUSPEITA</span></h2>
-    <p data-en="A stormy night. A body in the mansion. Only one person was alone with the victim.">Uma noite de tempestade. Um corpo no casarão. Só uma pessoa estava a sós com a vítima.</p>
-    <button class="btn primary" id="startBtn" data-en="Open the case">Abrir o caso</button>
+<!-- ===== MENU ===== -->
+<section class="screen menu" id="scrMenu">
+  <div class="mtop">
+    <div class="stat" title="Moedas"><i class="coin"></i><span id="mCoins">0</span></div>
+    <div class="stat" title="Dias seguidos"><svg class="flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg><span id="streak">0</span></div>
+    <span class="grow"></span>
+    <button class="icon-btn lang" id="langBtn" aria-label="Idioma / Language">EN</button>
+    <button class="icon-btn" id="musicBtn" aria-label="Música"></button>
+    <button class="icon-btn" id="muteBtn" aria-label="Som"></button>
   </div>
-</div>
-
-<div class="wrap">
-  <header class="top">
-    <div>
-      <h1 class="brand"><span class="a">MANSÃO</span><span class="b">SUSPEITA</span></h1>
-      <p class="tag" data-en="Place everyone on the floor plan and find out who was alone with the victim.">Posicione cada pessoa na planta da casa e descubra quem estava sozinho com a vítima.</p>
-    </div>
-    <div class="stats">
-      <div class="stat" id="coinStat" title="Moedas"><i class="coin"></i><span id="coins">0</span></div>
-      <div class="stat" title="Dias seguidos resolvendo o caso do dia">
-        <svg class="flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg>
-        <span id="streak">0</span>
+  <div class="mcenter">
+    <div class="keyhole"><svg viewBox="0 0 24 24" fill="#2a1500"><circle cx="12" cy="9" r="4"/><path d="M10 11h4l1.5 9h-7z"/></svg></div>
+    <h1 class="brand"><span class="a">MANSÃO</span><span class="b">SUSPEITA</span></h1>
+    <p class="tag" data-en="One crime. One house. Only one person was alone with the victim.">Um crime. Uma casa. Só uma pessoa estava a sós com a vítima.</p>
+    <div class="mbtns">
+      <button class="btn primary big" id="playBtn"><span class="lbl" data-en="Play">Jogar</span><small id="playSub"></small></button>
+      <button class="btn big daily" id="dailyBtn"><span class="lbl" data-en="Daily case">Caso do dia</span><small id="dailySub"></small></button>
+      <div class="mrow">
+        <button class="btn" id="mapBtn" data-en="Campaign map">Mapa da campanha</button>
+        <button class="btn" id="freeBtn" data-en="Free play">Modo livre</button>
+        <button class="btn" id="howBtn" data-en="How to play">Como jogar</button>
       </div>
-      <button class="icon-btn lang" id="langBtn" aria-label="Idioma / Language">EN</button>
-      <button class="icon-btn" id="muteBtn" aria-label="Som ligado" title="Som"></button>
+      <button class="btn bonus" id="bonusBtn">Pegar 30 moedas</button>
     </div>
+  </div>
+</section>
+
+<!-- ===== MAPA DA CAMPANHA ===== -->
+<section class="screen sub" id="scrMap" hidden>
+  <header class="sbar"><button class="icon-btn" data-back aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="stitle" data-en="Campaign">Campanha</h2><span class="grow"></span></header>
+  <p class="mp-sub" id="mapSub"></p>
+  <div class="scroll"><div class="chapters" id="chapters"></div></div>
+</section>
+
+<!-- ===== MODO LIVRE ===== -->
+<section class="screen sub" id="scrFree" hidden>
+  <header class="sbar"><button class="icon-btn" data-back aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="stitle" data-en="Free play">Modo livre</h2><span class="grow"></span></header>
+  <p class="mp-sub" data-en="A new case every time. Pick the board size.">Um caso novo a cada partida. Escolha o tamanho do tabuleiro.</p>
+  <div class="scroll"><div class="levels" id="levels"></div></div>
+</section>
+
+<!-- ===== COMO JOGAR ===== -->
+<section class="screen sub" id="scrHow" hidden>
+  <header class="sbar"><button class="icon-btn" data-back aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="stitle" data-en="How to play">Como jogar</h2><span class="grow"></span></header>
+  <div class="scroll">
+    <div class="rules">
+      <strong data-en="House rules">Regras da casa</strong>
+      <ol>
+        <li data-en="Each row and each column has exactly one person.">Cada linha e cada coluna tem exatamente uma pessoa.</li>
+        <li data-en="Nobody stands on a table, plant, bookshelf or TV. Armchairs, rugs and beds are fine.">Ninguém fica em cima de mesa, planta, estante ou TV. Poltrona, tapete e cama podem.</li>
+        <li data-en="The murderer is the only person who was in the same room as the victim.">O culpado é a única pessoa que estava no mesmo cômodo que a vítima.</li>
+        <li data-en="The victim left no statement: they take the last free row and column.">A vítima não deixou depoimento: fica na linha e na coluna que sobrarem.</li>
+      </ol>
+    </div>
+    <h3 class="gl-title" data-en="Detective's dictionary">Dicionário do detetive</h3>
+    <div class="gl-grid" id="gloss"></div>
+    <div class="how-cta"><button class="btn primary" id="tutBtn" data-en="Play the tutorial">Jogar o tutorial</button></div>
+  </div>
+</section>
+
+<!-- ===== JOGO ===== -->
+<section class="screen game" id="scrGame" hidden>
+  <header class="gbar">
+    <button class="icon-btn" id="backBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="gtitle"><span class="kicker" id="caseKicker"></span><h2 id="caseTitle">Caso</h2></div>
+    <span class="meta" id="caseMeta"></span>
+    <div class="stat" id="coinStat" title="Moedas"><i class="coin"></i><span id="coins">0</span></div>
   </header>
-
-  <nav class="modes" aria-label="Modo de jogo">
-    <button class="mode camp" data-mode="campanha" data-en="Campaign">Campanha</button>
-    <button class="mode daily" data-mode="diario" data-en="Daily case">Caso do dia</button>
-    <button class="mode" data-mode="facil" data-en="Easy 4×4">Fácil 4×4</button>
-    <button class="mode" data-mode="medio" data-en="Medium 5×5">Médio 5×5</button>
-    <button class="mode" data-mode="dificil" data-en="Hard 6×6">Difícil 6×6</button>
-    <button class="mode" data-mode="expert">Expert 7×7</button>
-    <button class="mode" data-mode="mestre" data-en="Master 8×8">Mestre 8×8</button>
-  </nav>
-
-  <main class="layout">
-    <section>
-      <div class="casehead">
-        <div><span class="kicker" id="caseKicker"></span><h2 id="caseTitle">Caso</h2></div>
-        <span class="meta" id="caseMeta"></span>
-      </div>
+  <div class="gbody" id="gbody">
+    <div class="stage" id="stage">
       <p class="flavor" id="caseFlavor"></p>
       <div class="boardwrap" id="boardwrap">
         <div class="axis cols" id="axcols"></div>
         <div class="axis rows" id="axrows"></div>
         <div class="boardframe" id="frame"><div class="board" id="board"></div></div>
       </div>
-      <div class="legend" id="legend"></div>
+    </div>
+    <aside class="panel" id="panel">
+      <div class="focus" id="focus"></div>
+      <div class="gclue" id="gclue" hidden></div>
       <div class="tray" id="tray"></div>
       <div class="actions">
-        <button class="btn primary" id="checkBtn" disabled>Acusar</button>
+        <button class="btn" id="markBtn" aria-pressed="false"><span class="xic">✕</span><span data-en="Mark">Marcar</span></button>
         <button class="btn" id="hintBtn"><span data-en="Hint">Dica</span> <span class="price"><i class="coin"></i>30</span></button>
         <button class="btn" id="clearBtn" data-en="Clear">Limpar</button>
-        <button class="btn" id="newBtn" data-en="New case">Novo caso</button>
+        <button class="btn primary" id="checkBtn" disabled>Acusar</button>
       </div>
-    </section>
-
-    <aside class="dossier">
-      <h3 data-en="SUSPECTS">SUSPEITOS</h3>
-      <p class="sub" data-en="Each suspect left one statement. Tap a card to mark it once you have used it.">Cada suspeito deixou um depoimento. Toque no cartão para marcar quando já tiver usado.</p>
-      <div class="rules">
-        <strong data-en="House rules">Regras da casa</strong>
-        <ol>
-          <li data-en="Each row and each column has exactly one person.">Cada linha e cada coluna tem exatamente uma pessoa.</li>
-          <li data-en="Nobody stands on a table, plant, bookshelf or TV. Armchairs, rugs and beds are fine.">Ninguém fica em cima de mesa, planta, estante ou TV. Poltrona, tapete e cama podem.</li>
-          <li data-en="The murderer is the only person who was in the same room as the victim.">O culpado é a única pessoa que estava no mesmo cômodo que a vítima.</li>
-        </ol>
-      </div>
-      <div class="cards" id="clues"></div>
-      <details class="gloss">
-        <summary data-en="Detective's dictionary">Dicionário do detetive</summary>
-        <div class="gl-grid" id="gloss"></div>
-      </details>
-
-      <div class="shop">
-        <div class="offer">
-          <span class="pill" data-en="Every day">Todo dia</span>
-          <h4 data-en="Daily bonus">Bônus diário</h4>
-          <p data-en="Come back every day for 30 free coins to spend on hints.">Volte todo dia para pegar 30 moedas grátis e usar em dicas.</p>
-          <button class="btn" id="bonusBtn">Pegar 30 moedas</button>
-        </div>
-        <div class="offer prem">
-          <span class="pill" data-en="How to play">Como jogar</span>
-          <h4 data-en="First time here?">Primeira vez aqui?</h4>
-          <p data-en="Learn how to solve a case in 4 steps.">Veja em 4 passos como resolver um caso.</p>
-          <button class="btn" id="tutBtn" data-en="Show tutorial">Ver tutorial</button>
-        </div>
+      <button class="btn cardsbtn" id="cardsBtn" data-en="All statements">Todos os depoimentos</button>
+      <div class="cardsbox" id="cardsBox">
+        <div class="cbhead"><b data-en="Statements">Depoimentos</b><button class="icon-btn" id="cardsClose" aria-label="Fechar">✕</button></div>
+        <div class="cards" id="clues"></div>
+        <div class="legend" id="legend"></div>
       </div>
     </aside>
-  </main>
-</div>
+  </div>
+</section>
 
 <div class="overlay" id="winModal" hidden>
   <div class="modal">
@@ -417,18 +535,18 @@ body.ad-busy .wrap,body.ad-busy .overlay{pointer-events:none}
     <div class="modal-actions">
       <button class="btn" id="doubleBtn" hidden><span class="vid"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="5" width="15" height="14" rx="3"/><path d="M17 10l5-3v10l-5-3z"/></svg></span><span data-en="Double coins">Dobrar moedas</span></button>
       <button class="btn" id="shareBtn" data-en="Share">Compartilhar</button>
+      <button class="btn" id="winMenuBtn" data-en="Menu">Menu</button>
       <button class="btn primary" id="nextBtn">Próximo caso</button>
     </div>
     <textarea class="sharebox" id="shareBox" readonly hidden aria-label="Resultado para copiar"></textarea>
   </div>
 </div>
 
-<div class="overlay" id="mapModal" hidden>
-  <div class="modal map">
-    <h3 class="mtitle" data-en="Campaign">Campanha</h3>
-    <p class="mp-sub" id="mapSub"></p>
-    <div class="chapters" id="chapters"></div>
-    <button class="btn" id="mapClose" data-en="Close">Fechar</button>
+
+<div class="overlay" id="pauseModal" hidden>
+  <div class="modal">
+    <h3 class="mtitle" data-en="Ready?">Pronto?</h3>
+    <button class="btn primary big" id="resumeBtn" data-en="Continue">Continuar</button>
   </div>
 </div>
 
@@ -496,15 +614,41 @@ async function initPlatform(){
   try{ if(sdkReady && window.CrazyGames.SDK.data){ window.__sdkData=window.CrazyGames.SDK.data; reloadState(); } }catch(e){ window.__sdkData=null; }
 }
 /* window.__ADS=false: versão Basic do CrazyGames, que não pode ter anúncios */
-const adsOn=()=>sdkReady && window.__ADS!==false;
+let gdReady=false, gdRewardOk=false, prerolled=false;
+const adsOn=()=>(PLATFORM==='gamedistribution' ? !!(window.gdsdk && gdReady) : sdkReady) && window.__ADS!==false;
+/* GameDistribution: o portal avisa quando pausar/retomar o jogo e quando o vídeo recompensado terminou */
+window.__gdEvent=e=>{
+  switch(e && e.name){
+    case 'SDK_READY': gdReady=true; break;
+    case 'SDK_GAME_PAUSE': adMuted=true; syncMusic(); if(S && !S.solved && !S.pausedAt) S.pausedAt=Date.now(); break;
+    case 'SDK_GAME_START': adMuted=false; syncMusic(); if(S && S.pausedAt && screen==='game'){ S.t0+=Date.now()-S.pausedAt; S.pausedAt=0; } break;
+    case 'SDK_REWARDED_WATCH_COMPLETE': gdRewardOk=true; break;
+  }
+};
+/* anúncio de abertura (uma vez por sessão) antes do primeiro caso, como o GameDistribution pede */
+function withPreroll(fn){ if(PLATFORM==='gamedistribution' && !prerolled){ prerolled=true; showAd('midgame',()=>afterAd(fn),fn); } else fn(); }
+/* depois de um anúncio, o jogo só segue quando o jogador toca em Continuar */
+function afterAd(fn){ if(PLATFORM!=='gamedistribution'){ fn(); return; } $('#pauseModal').hidden=false; $('#resumeBtn').onclick=()=>{ $('#pauseModal').hidden=true; SFX.select(); fn(); }; }
+let gpOn=false;
+function gp(on){ if(on===gpOn) return; gpOn=on; sdkGame(on?'gameplayStart':'gameplayStop'); }
 function sdkGame(fn){ try{ if(sdkReady) window.CrazyGames.SDK.game[fn](); }catch(e){} }
 function showAd(type, onDone, onFail){
   if(!adsOn()){ onFail && onFail(); return; }
+  if(PLATFORM==='gamedistribution'){
+    document.body.classList.add('ad-busy');
+    const end=()=>document.body.classList.remove('ad-busy');
+    try{
+      if(type==='rewarded'){ gdRewardOk=false;
+        gdsdk.showAd('rewarded').then(()=>{ end(); if(gdRewardOk){ onDone && onDone(); } else { onFail && onFail(); } }).catch(()=>{ end(); onFail && onFail(); }); }
+      else gdsdk.showAd().then(()=>{ end(); onDone && onDone(); }).catch(()=>{ end(); onDone ? onDone() : (onFail && onFail()); });
+    }catch(e){ end(); onFail && onFail(); }
+    return;
+  }
   document.body.classList.add('ad-busy');
-  const end=()=>{ document.body.classList.remove('ad-busy'); adMuted=false; if(S && S.pausedAt){ S.t0+=Date.now()-S.pausedAt; S.pausedAt=0; } };
+  const end=()=>{ document.body.classList.remove('ad-busy'); adMuted=false; syncMusic(); if(S && S.pausedAt){ S.t0+=Date.now()-S.pausedAt; S.pausedAt=0; } };
   try{
     window.CrazyGames.SDK.ad.requestAd(type,{
-      adStarted:()=>{ adMuted=true; if(S && !S.solved && !S.pausedAt) S.pausedAt=Date.now(); },
+      adStarted:()=>{ adMuted=true; syncMusic(); if(S && !S.solved && !S.pausedAt) S.pausedAt=Date.now(); },
       adFinished:()=>{ end(); onDone && onDone(); },
       adError:()=>{ end(); onFail && onFail(); }
     });
@@ -543,6 +687,42 @@ const ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 function renderMute(){ const b=$('#muteBtn'); b.innerHTML=muted?ICON_OFF:ICON_ON; b.setAttribute('aria-label',muted?L('Som desligado','Sound off'):L('Som ligado','Sound on')); }
 $('#muteBtn').onclick=()=>{ muted=!muted; store.set('muted',muted); renderMute(); SFX.select(); };
+
+/* ---------- música ambiente (gerada no navegador, sem arquivo) ---------- */
+let music=store.get('music',true), mus=null;
+const ICON_MUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>';
+const ICON_MUS_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>';
+function renderMusicBtn(){ const b=$('#musicBtn'); b.innerHTML=music?ICON_MUS:ICON_MUS_OFF; b.setAttribute('aria-label',music?L('Música ligada','Music on'):L('Música desligada','Music off')); }
+function musicGain(){ return music && !adMuted ? .5 : 0; }
+function syncMusic(){ if(mus && AC) mus.master.gain.setTargetAtTime(musicGain(), AC.currentTime, .4); }
+function startMusic(){
+  if(mus || !music) return; const a=ac(); if(!a) return;
+  const master=a.createGain(); master.gain.value=0; master.connect(a.destination);
+  const lp=a.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1400; lp.connect(master);
+  const dl=a.createDelay(); dl.delayTime.value=.42; const fb=a.createGain(); fb.gain.value=.3; dl.connect(fb); fb.connect(dl); dl.connect(lp);
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  const CH=[[57,60,64],[53,57,60],[50,53,57],[52,56,59]]; /* Lá menor, Fá, Ré menor, Mi: clima de mistério */
+  const BAR=3.6; let bar=0, next=a.currentTime+.2;
+  const voice=(type,m,t,dur,vol,att,to)=>{ const o=a.createOscillator(), g=a.createGain(); o.type=type; o.frequency.value=hz(m);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+att); g.gain.exponentialRampToValueAtTime(.0005,t+dur);
+    o.connect(g); g.connect(lp); if(to) g.connect(to); o.start(t); o.stop(t+dur+.05); };
+  const PAT=[0,1,2,1,0,2,1,2];
+  const timer=setInterval(()=>{
+    if(!AC || AC.state!=='running') return;
+    while(next < a.currentTime+1.6){
+      const ch=CH[bar%CH.length];
+      ch.forEach(m=>voice('triangle',m,next,BAR+.8,.028,1.1));
+      voice('sine',ch[0]-12,next,BAR,.06,.3);
+      PAT.forEach((k,i)=>{ if(Math.random()<.78) voice('sine',ch[k]+12,next+i*BAR/8,1.1,.035,.01,dl); });
+      next+=BAR; bar++;
+    }
+  },300);
+  mus={master,timer}; syncMusic();
+}
+$('#musicBtn').onclick=()=>{ music=!music; store.set('music',music); renderMusicBtn(); if(music){ startMusic(); } syncMusic(); SFX.select(); };
+addEventListener('pointerdown',()=>{ ac(); if(AC && AC.state==='suspended') AC.resume(); startMusic(); },{passive:true});
+document.addEventListener('visibilitychange',()=>{ if(!AC) return; if(document.hidden) AC.suspend(); else AC.resume(); });
+renderMusicBtn();
 
 /* ---------- chuva + relâmpagos ---------- */
 const fx=$('#fx'), fctx=fx.getContext('2d'); let drops=[];
@@ -802,9 +982,10 @@ function makeClues(P,rnd,ri,shuf){
   const atomsOf=[...Array(V)].map(()=>[]);
   for(let p=0;p<V;p++){
     const A=atomsOf[p], i=sol[p], r=rowOf(i), c=colOf(i), R=reg[i];
-    const U=(w,f,frag)=>A.push({w,kind:'u',p,f,frag});
-    const B=(w,q,f,frag)=>A.push({w,kind:'b',p,q,f,frag});
-    const G=(w,f,frag,extra)=>A.push({w,kind:'g',p,f,frag,extra});
+    let T=1; /* nível de dificuldade do fato: 1 fácil, 2 médio, 3 difícil */
+    const U=(w,f,frag)=>A.push({w,kind:'u',p,f,frag,t:T});
+    const B=(w,q,f,frag)=>A.push({w,kind:'b',p,q,f,frag,t:T});
+    const G=(w,f,frag,extra)=>A.push({w,kind:'g',p,f,frag,extra,t:T});
     U(3,x=>reg[x]===R,L(`estava ${inR(R)}`,`was ${inR(R)}`)); A[A.length-1].o=0;
     shuf([...rooms.keys()].filter(x=>x!==R)).slice(0,2).forEach(R2=>U(1.2,x=>reg[x]!==R2,L(`não estava ${inR(R2)}`,`was not ${inR(R2)}`)));
     U(.8,x=>rowOf(x)===r,L(`estava ${ordRow(r)}`,`was ${ordRow(r)}`));
@@ -813,48 +994,50 @@ function makeClues(P,rnd,ri,shuf){
       const o=obj[i];
       U(4,x=>obj[x]===o, EN ? {cadeira:'was sitting in an armchair',tapete:'was standing on a rug',cama:'was lying on a bed'}[o]
                             : {cadeira:`estava ${g(p,'sentado','sentada')} numa poltrona`,tapete:'estava em cima de um tapete',cama:`estava ${g(p,'deitado','deitada')} numa cama`}[o]);
-      if(sol.every((y,q)=>q===p || obj[y]!==o))
+      T=3; if(sol.every((y,q)=>q===p || obj[y]!==o))
         G(2.4,at=>obj[at[p]]===o && at.every((y,q)=>q===p || obj[y]!==o),L(`era a única pessoa ${SEAT[o][0]}`,`was the only person ${SEAT[o][0]}`),[{kind:'u',p,f:x=>obj[x]===o}]);
+      T=1;
     } else {
       U(1,x=>!obj[x],L('estava em pé, fora de poltronas, tapetes e camas','was on the bare floor'));
       const seats=types.filter(o=>SEAT[o]);
-      if(seats.length) U(1,x=>!obj[x]||!SEAT[obj[x]],L(`não estava ${g(p,'sentado','sentada')} nem ${g(p,'deitado','deitada')}`,'was neither sitting nor lying down'));
+      T=2; if(seats.length) U(1,x=>!obj[x]||!SEAT[obj[x]],L(`não estava ${g(p,'sentado','sentada')} nem ${g(p,'deitado','deitada')}`,'was neither sitting nor lying down'));
     }
+    T=2;
     if(roomWin.size && roomWin.size<rooms.length){ const hw=roomWin.has(R); U(1.5,x=>roomWin.has(reg[x])===hw, hw?L('estava num cômodo com janela','was in a room with a window'):L('estava num cômodo sem janela','was in a room without a window')); }
-    if(win[i]) U(3,x=>!!win[x],L('estava junto de uma janela','was next to a window'));
-    shuf([...roomObjs[R]]).slice(0,2).forEach(o=>{ if(roomObjs.some(st=>!st.has(o))) U(1.4,x=>roomObjs[reg[x]].has(o),L(`estava num cômodo que tem ${OBJ[o].art}`,`was in a room with ${OBJ[o].art}`)); });
+    T=1; if(win[i]) U(3,x=>!!win[x],L('estava junto de uma janela','was next to a window'));
+    T=2; shuf([...roomObjs[R]]).slice(0,2).forEach(o=>{ if(roomObjs.some(st=>!st.has(o))) U(1.4,x=>roomObjs[reg[x]].has(o),L(`estava num cômodo que tem ${OBJ[o].art}`,`was in a room with ${OBJ[o].art}`)); });
     const adj=[...new Set(neighbors(i,n).map(y=>obj[y]).filter(Boolean))];
     adj.forEach(o=>{
-      U(2.6,x=>adjTo(x,o),L(`estava junto de ${OBJ[o].art}`,`was next to ${OBJ[o].art}`));
-      if(sol.every((y,q)=>q===p || !adjTo(y,o)))
+      T=1; U(2.6,x=>adjTo(x,o),L(`estava junto de ${OBJ[o].art}`,`was next to ${OBJ[o].art}`));
+      T=3; if(sol.every((y,q)=>q===p || !adjTo(y,o)))
         G(1.8,at=>adjTo(at[p],o) && at.every((y,q)=>q===p || !adjTo(y,o)),L(`era a única pessoa junto de ${OBJ[o].art}`,`was the only person next to ${OBJ[o].art}`),[{kind:'u',p,f:x=>adjTo(x,o)}]);
     });
-    shuf(types.filter(o=>!adj.includes(o))).slice(0,2).forEach(o=>U(1.1,x=>!adjTo(x,o),L(`não estava junto de ${OBJ[o].art}`,`was not next to ${OBJ[o].art}`)));
+    T=2; shuf(types.filter(o=>!adj.includes(o))).slice(0,2).forEach(o=>U(1.1,x=>!adjTo(x,o),L(`não estava junto de ${OBJ[o].art}`,`was not next to ${OBJ[o].art}`)));
     if(inCorner(i)) U(2,x=>inCorner(x),L('estava num canto do cômodo','was in a corner of the room'));
     else if(byWall(i)) U(1.1,x=>byWall(x),L('estava junto de uma parede','was next to a wall'));
     else U(1.7,x=>!byWall(x),L('não estava junto de nenhuma parede','was not next to any wall'));
     const others=sol.map((y,q)=>q).filter(q=>q!==p && reg[sol[q]]===R);
-    if(!others.length) A.push({w:2.2,kind:'alone',p,frag:L(`estava ${g(p,'sozinho','sozinha')} no cômodo`,'was alone in the room')});
+    T=1; if(!others.length) A.push({w:2.2,kind:'alone',p,t:1,frag:L(`estava ${g(p,'sozinho','sozinha')} no cômodo`,'was alone in the room')});
     else if(!others.includes(V)){
       if(others.length===1){
         const q=others[0];
-        G(2.4,at=>reg[at[p]]===reg[at[q]] && roomPeople(at,at[p],-1).length===2,L(`estava no cômodo apenas com ${nm(q)}`,`shared the room only with ${nm(q)}`),[{kind:'b',p,q,f:(a,b)=>reg[a]===reg[b]}]);
+        T=2; G(2.4,at=>reg[at[p]]===reg[at[q]] && roomPeople(at,at[p],-1).length===2,L(`estava no cômodo apenas com ${nm(q)}`,`shared the room only with ${nm(q)}`),[{kind:'b',p,q,f:(a,b)=>reg[a]===reg[b]}]);
       }
       const key=genderKey(others);
-      if(companyText[key]) G(1.8,at=>genderKey(roomPeople(at,at[p],p))===key,L(`estava apenas com ${companyText[key]}`,`was only with ${companyText[key]}`));
+      T=3; if(companyText[key]) G(1.8,at=>genderKey(roomPeople(at,at[p],p))===key,L(`estava apenas com ${companyText[key]}`,`was only with ${companyText[key]}`));
     }
     for(let q=0;q<n;q++){
       if(q===p) continue;
       const j=sol[q], rq=rowOf(j), cq=colOf(j), dr=rq-r, dc=cq-c;
-      if(reg[j]===R && q!==V) B(1.3,q,(a,b)=>reg[a]===reg[b],L(`estava no mesmo cômodo que ${nm(q)}`,`was in the same room as ${nm(q)}`));
-      if(reg[j]!==R) B(.8,q,(a,b)=>reg[a]!==reg[b],L(`não estava no mesmo cômodo que ${nm(q)}`,`was not in the same room as ${nm(q)}`));
+      T=1; if(reg[j]===R && q!==V) B(1.3,q,(a,b)=>reg[a]===reg[b],L(`estava no mesmo cômodo que ${nm(q)}`,`was in the same room as ${nm(q)}`));
+      T=2; if(reg[j]!==R) B(.8,q,(a,b)=>reg[a]!==reg[b],L(`não estava no mesmo cômodo que ${nm(q)}`,`was not in the same room as ${nm(q)}`));
       if(Math.abs(dr)===1 && Math.abs(dc)===1) B(2,q,(a,b)=>Math.abs(rowOf(a)-rowOf(b))===1 && Math.abs(colOf(a)-colOf(b))===1,L(`estava na diagonal de ${nm(q)}, numa casa vizinha`,`was diagonally next to ${nm(q)}`));
       if(dr>0) B(.8,q,(a,b)=>rowOf(a)<rowOf(b),L(`estava em alguma linha acima de ${nm(q)}`,`was in some row above ${nm(q)}`));
       if(dr<0) B(.8,q,(a,b)=>rowOf(a)>rowOf(b),L(`estava em alguma linha abaixo de ${nm(q)}`,`was in some row below ${nm(q)}`));
       if(dc>0) B(.8,q,(a,b)=>colOf(a)<colOf(b),L(`estava em alguma coluna à esquerda de ${nm(q)}`,`was in some column to the left of ${nm(q)}`));
       if(dc<0) B(.8,q,(a,b)=>colOf(a)>colOf(b),L(`estava em alguma coluna à direita de ${nm(q)}`,`was in some column to the right of ${nm(q)}`));
       const ad=Math.abs(dr), cd=Math.abs(dc);
-      if(ad>=1 && ad<=3) B(1.2,q,(a,b)=>rowOf(b)-rowOf(a)===dr,L(`estava ${NUMF[ad]} linha${ad>1?'s':''} ${dr>0?'acima':'abaixo'} de ${nm(q)}`,`was ${NUMF[ad]} row${ad>1?'s':''} ${dr>0?'above':'below'} ${nm(q)}`));
+      T=3; if(ad>=1 && ad<=3) B(1.2,q,(a,b)=>rowOf(b)-rowOf(a)===dr,L(`estava ${NUMF[ad]} linha${ad>1?'s':''} ${dr>0?'acima':'abaixo'} de ${nm(q)}`,`was ${NUMF[ad]} row${ad>1?'s':''} ${dr>0?'above':'below'} ${nm(q)}`));
       if(cd>=1 && cd<=3) B(1.2,q,(a,b)=>colOf(b)-colOf(a)===dc,L(`estava ${NUMF[cd]} coluna${cd>1?'s':''} à ${dc>0?'esquerda':'direita'} de ${nm(q)}`,`was ${NUMF[cd]} column${cd>1?'s':''} to the ${dc>0?'left':'right'} of ${nm(q)}`));
     }
   }
@@ -874,6 +1057,10 @@ function makeClues(P,rnd,ri,shuf){
     globals.push({w:1.2,kind:'g',p:-1,f:at=>at.filter(x=>obj[x]===o).length===k,text});
   });
 
+  /* Fácil usa só fatos simples; Médio acrescenta os intermediários; do Difícil em diante, todos */
+  const tier = P.lv==='facil' ? 1 : P.lv==='medio' ? 2 : 3;
+  for(let p=0;p<V;p++) atomsOf[p]=atomsOf[p].filter(a=>(a.t||1)<=tier);
+  if(tier<2) globals.length=0;
   const wpick=arr=>{ let t=rnd()*arr.reduce((a,x)=>a+x.w,0); for(const x of arr){ t-=x.w; if(t<=0) return x; } return arr[arr.length-1]; };
   const expand=a=>[a,...(a.extra||[])];
   const maxA = n>=7 ? 3 : 2;
@@ -945,7 +1132,8 @@ function startCase(m, seed){
   $('#caseFlavor').textContent = P.flavor;
   renderAll(true);
   clearInterval(timerId); timerId=setInterval(tick,1000); tick();
-  if(started) sdkGame('gameplayStart');
+  if(started && !$('#scrGame').hidden) gp(true);
+  requestAnimationFrame(fitBoard);
 }
 let started=false;
 function fmtTime(ms){ const s=Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
@@ -966,7 +1154,8 @@ function renderAll(enter){
       return `<button class="card${S.struck.has(i)?' done':''}" style="--d:${i};--rot:${rot(i)}deg;--c:${p.color}" data-i="${i}" aria-pressed="${S.struck.has(i)}"><span class="ph">${portrait(p)}</span><span class="nm">${p.name}</span><span class="st">${t}</span></button>`; }).join('')
     + `<div class="card victim" style="--d:${P.clues.length};--rot:${rot(V)}deg;--c:var(--red)"><span class="ph">${portrait(vic)}<i class="xx"></i></span><span class="nm">${vic.name}</span><span class="st"><span class="vt">${L('A vítima','The victim')}</span>${L(`Ficou na linha e na coluna que sobraram, ${vic.g==='f'?'sozinha':'sozinho'} com o culpado.`,'Took the last free row and column, alone with the murderer.')}</span></div>`
     + (P.global ? `<div class="card lupa" style="--d:${P.clues.length+1};--rot:${rot(V+1)}deg"><span class="lp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg></span><span class="nm">${L('Perícia','Forensics')}</span><span class="st">${P.global}</span></div>` : '');
-  document.querySelectorAll('.card[data-i]').forEach(el=>el.onclick=()=>{ const i=+el.dataset.i; S.struck.has(i)?S.struck.delete(i):S.struck.add(i); el.classList.toggle('done'); el.setAttribute('aria-pressed',S.struck.has(i)); SFX.mark(); });
+  document.querySelectorAll('.card[data-i]').forEach(el=>el.onclick=()=>{ toggleUsed(+el.dataset.i); });
+  const gc=$('#gclue'); gc.hidden=!P.global; if(P.global) gc.innerHTML=`<b>🔍 ${L('Perícia','Forensics')}:</b><span>${P.global}</span>`;
   board.classList.toggle('enter', !!enter);
   renderBoard(); renderTray(); renderStats();
   if(enter) setTimeout(()=>board.classList.remove('enter'), 1400);
@@ -1007,7 +1196,9 @@ function renderBoard(){
 function renderTray(){
   const placed=S.place.filter(x=>x>=0).length;
   tray.innerHTML = P.people.map((p,i)=>`<button class="chip${S.place[i]>=0?' placed':''}" aria-pressed="${S.tool===i}" data-t="${i}"><span class="dot${p.victim?' victim':''}" style="--c:${p.color}">${portrait(p)}</span>${p.name}${p.victim?` <small>${L('vítima','victim')}</small>`:''}</button>`).join('')
-    + `<button class="chip tool" aria-pressed="${S.tool===-1}" data-t="-1"><span class="dot">✕</span>${L('Marcar vazio','Mark empty')}</button>`;
+    ;
+  $('#markBtn').setAttribute('aria-pressed', S.tool===-1);
+  renderFocus();
   const btn=$('#checkBtn');
   btn.disabled = placed<P.n || S.solved;
   btn.textContent = placed<P.n ? `${L('Acusar','Accuse')} (${placed}/${P.n})` : L('Acusar!','Accuse!');
@@ -1019,7 +1210,7 @@ function reloadState(){
   renderMute(); renderStats(); renderBonus();
 }
 function renderStats(){
-  $('#streak').textContent=streak.n;
+  $('#streak').textContent=streak.n; $('#mCoins').textContent=coins;
   if(shownCoins===coins){ $('#coins').textContent=coins; return; }
   const from=shownCoins, to=coins, t0=performance.now(), el=$('#coins');
   shownCoins=coins;
@@ -1030,6 +1221,25 @@ function renderStats(){
 /* ---------- interação ---------- */
 board.addEventListener('pointermove',e=>{ const r=board.getBoundingClientRect(); board.style.setProperty('--mx',(e.clientX-r.left)+'px'); board.style.setProperty('--my',(e.clientY-r.top)+'px'); });
 tray.addEventListener('click',e=>{ const b=e.target.closest('[data-t]'); if(!b) return; S.tool=+b.dataset.t; SFX.select(); renderTray(); renderBoard(); });
+$('#markBtn').onclick=()=>{ if(!S) return; if(S.tool===-1){ const nx=P.people.findIndex((_,q)=>S.place[q]<0); S.tool=nx<0?0:nx; } else S.tool=-1; SFX.select(); renderTray(); renderBoard(); };
+function toggleUsed(i){ S.struck.has(i)?S.struck.delete(i):S.struck.add(i); SFX.mark();
+  const el=document.querySelector(`.card[data-i="${i}"]`); if(el){ el.classList.toggle('done',S.struck.has(i)); el.setAttribute('aria-pressed',S.struck.has(i)); }
+  renderFocus(); }
+function renderFocus(){
+  const f=$('#focus'); if(!P||!S) return;
+  const t=S.tool; f.className='focus'; f.style.animation='none'; void f.offsetWidth; f.style.animation='';
+  document.querySelectorAll('.card.sel').forEach(c=>c.classList.remove('sel'));
+  if(t===-1){ f.classList.add('marking'); f.style.setProperty('--c','var(--red)');
+    f.innerHTML=`<div class="tx"><span class="nm">✕ ${L('Modo marcar','Mark mode')}</span><p>${L('Toque nas casas onde ninguém pode estar para marcar com ✕. Toque de novo para desmarcar.','Tap squares where nobody can be to cross them out. Tap again to clear.')}</p></div>`; return; }
+  const p=P.people[t];
+  if(p.victim){ f.classList.add('victim'); f.style.setProperty('--c','var(--red)');
+    f.innerHTML=`<span class="ph">${portrait(p)}<i class="xx"></i></span><div class="tx"><span class="nm">${p.name} · ${L('a vítima','the victim')}</span><p>${L('Sem depoimento. Fica na linha e na coluna que sobrarem, a sós com o culpado.','No statement. Takes the last free row and column, alone with the murderer.')}</p></div>`; return; }
+  f.style.setProperty('--c',p.color);
+  const used=S.struck.has(t);
+  f.innerHTML=`<span class="ph">${portrait(p)}</span><div class="tx"><span class="nm">${p.name}</span><p>${P.clues[t]}</p></div><button class="use" aria-pressed="${used}" data-i="${t}" title="${L('Marcar depoimento como usado','Mark statement as used')}">${used?'✓':L('Usado','Used')}</button>`;
+  f.querySelector('.use').onclick=()=>toggleUsed(t);
+  const c=document.querySelector(`.card[data-i="${t}"]`); if(c) c.classList.add('sel');
+}
 
 board.addEventListener('click',e=>{
   const b=e.target.closest('.cell'); if(!b||S.solved) return;
@@ -1085,7 +1295,7 @@ function accuse(pick){
 function win(){
   S.solved=true; clearInterval(timerId);
   S.timeStr=fmtTime(Date.now()-S.t0);
-  sdkGame('gameplayStop'); sdkGame('happytime');
+  gp(false); sdkGame('happytime');
   const n=P.n, V=n-1, vr=P.reg[P.sol[V]];
   const m=P.sol.findIndex((x,q)=>q!==V && P.reg[x]===vr);
   const culprit=P.people[m], vic=P.people[V];
@@ -1119,6 +1329,7 @@ function win(){
     $('#doubleBtn').hidden = !(adsOn() && reward>0);
     $('#nextBtn').textContent = mode==='campanha' ? (campK<CAMP_TOTAL ? `${L('Caso','Case')} ${campK+1}` : L('Ver campanha','See campaign')) : L('Próximo caso','Next case');
     $('#shareBox').hidden=true;
+    $('#shareBtn').hidden = PLATFORM==='gamedistribution';
     $('#winModal').hidden=false;
     confetti(innerWidth/2, innerHeight*.35, 180);
     const el=$('#rewardNum'), t0=performance.now();
@@ -1130,9 +1341,9 @@ let lastReward=0;
 $('#nextBtn').onclick=()=>{
   $('#winModal').hidden=true; SFX.select();
   const go = mode==='campanha'
-    ? ()=>{ if(campK<CAMP_TOTAL){ campK++; startCase('campanha'); } else openMap(); }
+    ? ()=>{ if(campK<CAMP_TOTAL){ campK++; startCase('campanha'); } else { openMap(); } }
     : ()=>startCase(mode==='diario'?'medio':mode);
-  showAd('midgame', go, go);   /* anúncio entre casos: o CrazyGames controla a frequência */
+  showAd('midgame', ()=>afterAd(go), go);   /* anúncio entre casos: o CrazyGames controla a frequência */
 };
 $('#doubleBtn').onclick=()=>{
   const b=$('#doubleBtn'); b.disabled=true;
@@ -1168,8 +1379,64 @@ $('#hintBtn').onclick=()=>{
   renderBoard(); renderTray(); renderStats();
 };
 $('#clearBtn').onclick=()=>{ if(S.solved) return; S.place=S.place.map((x,p)=>S.hinted.has(p)?x:-1); S.marks.clear(); S.tool=0; SFX.remove(); renderAll(true); };
-$('#newBtn').onclick=()=>{ SFX.select(); if(mode==='campanha') openMap(); else startCase(mode==='diario'?'medio':mode); };
-document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{ SFX.select(); if(b.dataset.mode==='campanha') openMap(); else startCase(b.dataset.mode); });
+$('#winMenuBtn').onclick=()=>{ $('#winModal').hidden=true; SFX.select(); showScreen('menu'); };
+
+/* ---------- telas ---------- */
+const SCREENS={menu:'#scrMenu',map:'#scrMap',free:'#scrFree',how:'#scrHow',game:'#scrGame'};
+let screen='menu';
+function showScreen(name){
+  const wasGame = screen==='game';
+  Object.entries(SCREENS).forEach(([k,sel])=>{ $(sel).hidden = k!==name; });
+  screen=name;
+  if(wasGame && name!=='game' && S && !S.solved && !S.pausedAt){ S.pausedAt=Date.now(); gp(false); }
+  if(name==='game'){
+    started=true;
+    if(S && S.pausedAt){ S.t0+=Date.now()-S.pausedAt; S.pausedAt=0; }
+    if(S && !S.solved) gp(true);
+    $('#cardsBox').classList.remove('open');
+    requestAnimationFrame(fitBoard);
+  }
+  if(name==='menu') renderMenu();
+}
+function renderMenu(){
+  const k=campNext(), all=Object.keys(camp).length>=CAMP_TOTAL;
+  $('#playSub').textContent = all ? L('Campanha completa!','Campaign complete!') : L(`Campanha · caso ${k}`,`Campaign · case ${k}`);
+  const doneToday = !!store.get('daily',{})[todayStr()];
+  $('#dailySub').textContent = doneToday ? L('✓ resolvido hoje','✓ solved today') : L(`nº ${dayNumber()}`,`#${dayNumber()}`);
+}
+function renderLevels(){
+  $('#levels').innerHTML=['facil','medio','dificil','expert','mestre'].map(k=>{ const lv=LEVELS[k];
+    return `<button class="lvl" data-lv="${k}"><span class="mini-board" style="grid-template-columns:repeat(${lv.n},1fr)">${'<i></i>'.repeat(lv.n*lv.n)}</span><b>${lv.label}</b><span>${lv.n}×${lv.n} · ${lv.n-1} ${L('suspeitos','suspects')}</span><span class="rw"><i class="coin"></i>+${lv.reward}</span></button>`; }).join('');
+}
+$('#levels').onclick=e=>{ const b=e.target.closest('[data-lv]'); if(!b) return; SFX.select(); const lv=b.dataset.lv; withPreroll(()=>{ startCase(lv); showScreen('game'); }); };
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{ SFX.select(); showScreen('menu'); });
+$('#backBtn').onclick=()=>{ SFX.select(); showScreen('menu'); };
+$('#playBtn').onclick=()=>{
+  SFX.select();
+  const first=!store.get('tutDone',false);
+  campK = first ? 1 : Math.min(campNext(), CAMP_TOTAL);
+  withPreroll(()=>{ startCase('campanha'); showScreen('game'); if(first) setTimeout(tutorial, reduced?0:700); });
+};
+$('#dailyBtn').onclick=()=>{ SFX.select(); withPreroll(()=>{ startCase('diario'); showScreen('game'); }); };
+$('#mapBtn').onclick=()=>{ SFX.select(); openMap(); };
+$('#freeBtn').onclick=()=>{ SFX.select(); renderLevels(); showScreen('free'); };
+$('#howBtn').onclick=()=>{ SFX.select(); showScreen('how'); };
+$('#cardsBtn').onclick=()=>{ SFX.select(); $('#cardsBox').classList.add('open'); };
+$('#cardsClose').onclick=()=>{ $('#cardsBox').classList.remove('open'); };
+
+/* tabuleiro do maior tamanho que cabe na tela */
+function fitBoard(){
+  if($('#scrGame').hidden) return;
+  const g=$('#gbody'), AX=23, wide=innerWidth>=innerHeight;
+  const fl=$('#caseFlavor'), fh=fl.offsetParent ? fl.offsetHeight+6 : 0;
+  let size;
+  if(wide){ size=Math.min(g.clientHeight-fh, g.clientWidth-260-14) - AX; }
+  else { size=Math.min(g.clientWidth, g.clientHeight*0.6) - AX; }
+  size=Math.max(180, Math.floor(size));
+  $('#boardwrap').style.setProperty('--bw',(size+AX)+'px');
+  g.style.setProperty('--sw',(size+AX)+'px');
+}
+addEventListener('resize',()=>requestAnimationFrame(fitBoard));
 
 /* ---------- mapa da campanha ---------- */
 const campNext=()=>{ for(let k=1;k<=CAMP_TOTAL;k++) if(!camp[k]) return k; return CAMP_TOTAL; };
@@ -1186,11 +1453,10 @@ function openMap(){
     }
     return `<section class="chap"><h4>${L('Capítulo','Chapter')} ${ci+1} · ${ch.name}<span>${n}×${n}</span></h4><div class="tiles">${tiles}</div></section>`;
   }).join('');
-  $('#mapModal').hidden=false;
+  showScreen('map');
   const cur=$('#chapters .tile.next'); if(cur) cur.scrollIntoView({block:'center'});
 }
-$('#chapters').onclick=e=>{ const b=e.target.closest('[data-k]'); if(!b||b.disabled) return; $('#mapModal').hidden=true; campK=+b.dataset.k; SFX.select(); startCase('campanha'); };
-$('#mapClose').onclick=()=>{ $('#mapModal').hidden=true; };
+$('#chapters').onclick=e=>{ const b=e.target.closest('[data-k]'); if(!b||b.disabled) return; campK=+b.dataset.k; SFX.select(); withPreroll(()=>{ startCase('campanha'); showScreen('game'); }); };
 
 /* ---------- moedas: bônus diário e vídeo recompensado ---------- */
 function gainCoins(k, fromEl){
@@ -1245,7 +1511,7 @@ renderGloss();
 const TUT=[
   ['#tray','Estes são os suspeitos e a vítima. Toque em um deles para escolher quem você vai posicionar.','These are the suspects and the victim. Tap one to choose who you will place.'],
   ['#frame','Depois toque numa casa da planta para colocar a pessoa ali. Cada linha e cada coluna tem exatamente uma pessoa.','Then tap a square on the floor plan to put that person there. Each row and each column has exactly one person.'],
-  ['#clues','Cada suspeito deixou um depoimento no cartão. Toque no cartão para marcar quando já tiver usado.','Each suspect left a statement on their card. Tap a card to mark it once you have used it.'],
+  ['#focus','Aqui aparece o depoimento do suspeito escolhido. Use "Todos os depoimentos" para ver todos de uma vez, e "Usado" para marcar o que já conferiu.','The chosen suspect\'s statement shows here. Use "All statements" to see them all at once, and "Used" to tick off what you have checked.'],
   ['#checkBtn','Ninguém fica em cima de mesa, planta ou estante. O culpado é quem ficou sozinho com a vítima no mesmo cômodo. Com todos posicionados, toque em Acusar e escolha o culpado!','Nobody stands on a table, plant, bookshelf or TV. The murderer is whoever was alone with the victim in the same room. With everyone placed, tap Accuse and pick the murderer!']
 ];
 let tutI=0;
@@ -1270,19 +1536,10 @@ function tutorial(){ tutI=0; $('#tut').hidden=false; tutShow(); }
 function tutEnd(){ $('#tut').hidden=true; store.set('tutDone',true); }
 $('#tutNext').onclick=()=>{ SFX.select(); if(++tutI>=TUT.length) tutEnd(); else tutShow(); };
 $('#tutSkip').onclick=tutEnd;
-$('#tutBtn').onclick=()=>{ SFX.select(); tutorial(); };
+$('#tutBtn').onclick=()=>{ SFX.select(); if(!S || S.solved){ campK=Math.min(campNext(),CAMP_TOTAL); startCase('campanha'); } showScreen('game'); setTimeout(tutorial, reduced?0:500); };
 
 let toastT;
 function toast(msg,bad){ const t=$('#toast'); t.textContent=msg; t.classList.toggle('bad',!!bad); t.hidden=true; void t.offsetWidth; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2600); }
-
-/* ---------- abertura ---------- */
-$('#startBtn').onclick=()=>{
-  ac(); SFX.win(); thunder();
-  $('#flash').animate([{opacity:0},{opacity:.3,offset:.1},{opacity:0}],{duration:700});
-  const first=!store.get('tutDone',false);
-  const s=$('#splash'); s.classList.add('out');
-  setTimeout(()=>{ s.hidden=true; started=true; if(first){ campK=1; startCase('campanha'); } else startCase('diario'); if(first) setTimeout(tutorial, reduced?0:900); }, reduced?0:550);
-};
 
 /* ---------- trocar idioma ---------- */
 function applyLang(){
@@ -1291,7 +1548,7 @@ function applyLang(){
   $('#langBtn').textContent = L('EN','PT');
   $('#langBtn').title = L('Switch to English','Mudar para português');
   $('#coinStat').title = L('Moedas','Coins');
-  renderMute(); renderBonus(); renderGloss();
+  renderMute(); renderMusicBtn(); renderBonus(); renderGloss(); renderMenu(); if(!$('#scrFree').hidden) renderLevels(); if(P&&S) renderFocus();
 }
 $('#langBtn').onclick=()=>{
   LANG = LANG==='en' ? 'pt' : 'en'; store.set('lang',LANG); SFX.select();
@@ -1306,7 +1563,7 @@ $('#langBtn').onclick=()=>{
 
 renderMute(); renderBonus(); applyLang();
 initPlatform();
-startCase('diario');
+showScreen('menu');
 })();
 </script>
 </body>
