@@ -1102,7 +1102,10 @@ function makeClues(P,rnd,ri,shuf){
   const rank={u:1,alone:2,g:3,b:4}, pri=a=>a.o!=null ? a.o : rank[a.kind];
   const cards=st.map(atoms=>{
     const lead=L('estava ','was ');
-    const fr=atoms.slice().sort((a,b)=>pri(a)-pri(b)).map((a,k)=>k>0 && a.frag.startsWith(lead) ? a.frag.slice(lead.length) : a.frag);
+    /* Só corta o "estava" repetido quando o fato anterior também é positivo; depois de um "não estava",
+       repetir o verbo evita ler "Não estava na Varanda e na segunda linha" como duas negações. */
+    const srt=atoms.slice().sort((a,b)=>pri(a)-pri(b));
+    const fr=srt.map((a,k)=>k>0 && a.frag.startsWith(lead) && srt[k-1].frag.startsWith(lead) && !/^(was not|was neither)\b/.test(srt[k-1].frag) ? a.frag.slice(lead.length) : a.frag);
     const t=fr.length>1 ? fr.slice(0,-1).join(', ')+L(' e ',' and ')+fr[fr.length-1] : fr[0];
     return t.charAt(0).toUpperCase()+t.slice(1)+'.';
   });
