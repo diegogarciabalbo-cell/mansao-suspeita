@@ -95,7 +95,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .board{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);aspect-ratio:1/1;max-width:100%;container-type:inline-size;background:#2b2140;border-radius:6px;overflow:hidden;border:5px solid #2b2140}
 .spot{position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,250,220,.22),transparent 40%);mix-blend-mode:soft-light;transition:opacity .3s;opacity:0}
 .board:hover .spot{opacity:1}
-.cell{position:relative;border:0;padding:0;margin:0;min-width:0;aspect-ratio:1/1;box-shadow:inset 1px 1px 0 rgba(60,40,30,.10)}
+.cell{position:relative;border:0;padding:0;margin:0;min-width:0;aspect-ratio:1/1;box-shadow:inset 0 0 0 1px rgba(43,33,64,.42)}
+.cell.cross{box-shadow:inset 0 0 0 1px rgba(43,33,64,.42),inset 0 0 0 999px rgba(110,190,255,.22)}
 .board.enter .cell{animation:cellIn .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--d) * 22ms)}
 @keyframes cellIn{from{transform:scale(0) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
 .cell.wt{border-top:4px solid #2b2140}
@@ -512,6 +513,7 @@ body.ad-busy .screen{pointer-events:none}
       <div class="actions">
         <button class="btn" id="markBtn" aria-pressed="false"><span class="xic">✕</span><span data-en="Mark">Marcar</span></button>
         <button class="btn" id="hintBtn"><span data-en="Hint">Dica</span> <span class="price"><i class="coin"></i>30</span></button>
+        <button class="btn" id="undoBtn" disabled><span class="xic">↶</span><span data-en="Undo">Desfazer</span></button>
         <button class="btn" id="clearBtn" data-en="Clear">Limpar</button>
         <button class="btn primary" id="checkBtn" disabled>Acusar</button>
       </div>
@@ -1099,6 +1101,20 @@ function makeClues(P,rnd,ri,shuf){
       }
     }
   }
+  /* Fácil e Médio: cada suspeito dá pelo menos 2 fatos (fatos extras são verdadeiros, então a solução continua única).
+     Prefere o fato que mais elimina casas para aquela pessoa, para a pista extra ser útil. */
+  if(P.lv==='facil'||P.lv==='medio'){
+    const free=[...Array(n*n).keys()].filter(x=>!(obj[x]&&OBJ[obj[x]].blocked));
+    for(let p=0;p<V;p++){
+      while(st[p].length<2){
+        const cand=atomsOf[p].filter(a=>!st[p].includes(a) && a.kind!=='g'); if(!cand.length) break;
+        const dom=free.filter(x=>st[p].every(a=>a.kind!=='u'||a.f(x)));
+        const gain=a=>a.kind==='u' ? dom.filter(x=>!a.f(x)).length : 1;
+        const best=Math.max(...cand.map(gain));
+        st[p].push(wpick(cand.filter(a=>gain(a)===best)));
+      }
+    }
+  }
   const rank={u:1,alone:2,g:3,b:4}, pri=a=>a.o!=null ? a.o : rank[a.kind];
   const cards=st.map(atoms=>{
     const lead=L('estava ','was ');
@@ -1128,7 +1144,7 @@ function startCase(m, seed){
   else { lv = m==='diario' ? 'medio' : m; if(seed==null) seed = m==='diario' ? hashStr('mansao-'+todayStr()) : (Math.random()*2**32)>>>0; }
   P=null;
   for(let t=0; !P; t++) P=generate((seed+t*7919)>>>0, lv, forced);
-  S = {place:Array(P.n).fill(-1), marks:new Set(), struck:new Set(), hinted:new Set(), tool:0, t0:Date.now(), solved:false, fx:null};
+  S = {hist:[], place:Array(P.n).fill(-1), marks:new Set(), struck:new Set(), hinted:new Set(), tool:0, t0:Date.now(), solved:false, fx:null};
   const h=$('#caseTitle'); h.style.animation='none'; void h.offsetWidth; h.style.animation='';
   h.textContent = P.title;
   $('#caseKicker').textContent = (m==='campanha' ? L(`Campanha · caso ${campK} de ${CAMP_TOTAL}`,`Campaign · case ${campK} of ${CAMP_TOTAL}`) : m==='diario' ? L(`Caso do dia nº ${dayNumber()}`,`Daily case #${dayNumber()}`) : L('Caso','Case')+` #${P.seed.toString(16).toUpperCase().slice(0,5)}`) + ' · ' + P.place;
@@ -1139,6 +1155,14 @@ function startCase(m, seed){
   requestAnimationFrame(fitBoard);
 }
 let started=false;
+/* desfazer: guarda até 60 jogadas; peças de dica ficam sempre no lugar */
+function pushHist(){ S.hist.push({place:S.place.slice(), marks:new Set(S.marks)}); if(S.hist.length>60) S.hist.shift(); }
+function undo(){
+  if(!S||S.solved||!S.hist.length) return;
+  const h=S.hist.pop(); S.place=h.place; S.marks=h.marks;
+  S.hinted.forEach(p=>{ const x=P.sol[p], o=S.place.indexOf(x); if(o>=0&&o!==p) S.place[o]=-1; S.place[p]=x; });
+  SFX.remove(); renderBoard(); renderTray();
+}
 function fmtTime(ms){ const s=Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
 function tick(){ if(!S||S.solved||S.pausedAt) return; $('#caseMeta').textContent = `${LEVELS[P.lv].label} · ${fmtTime(Date.now()-S.t0)}`; }
 
@@ -1197,6 +1221,7 @@ function renderBoard(){
   board.innerHTML=html+'<div class="spot"></div>';
 }
 function renderTray(){
+  const ub=$('#undoBtn'); if(ub) ub.disabled=!S.hist.length||S.solved;
   const placed=S.place.filter(x=>x>=0).length;
   tray.innerHTML = P.people.map((p,i)=>`<button class="chip${S.place[i]>=0?' placed':''}" aria-pressed="${S.tool===i}" data-t="${i}"><span class="dot${p.victim?' victim':''}" style="--c:${p.color}">${portrait(p)}</span>${p.name}${p.victim?` <small>${L('vítima','victim')}</small>`:''}</button>`).join('')
     ;
@@ -1244,11 +1269,18 @@ function renderFocus(){
   const c=document.querySelector(`.card[data-i="${t}"]`); if(c) c.classList.add('sel');
 }
 
+/* ao passar o mouse, destaca a linha e a coluna da casa */
+board.addEventListener('mouseover',e=>{
+  const b=e.target.closest('.cell'); if(!b||!P) return; const i=+b.dataset.i, n=P.n, r=(i/n)|0, c=i%n;
+  board.querySelectorAll('.cell').forEach(el=>{ const j=+el.dataset.i; el.classList.toggle('cross', j!==i && (((j/n)|0)===r || j%n===c)); });
+});
+board.addEventListener('mouseleave',()=>board.querySelectorAll('.cell.cross').forEach(el=>el.classList.remove('cross')));
 board.addEventListener('click',e=>{
   const b=e.target.closest('.cell'); if(!b||S.solved) return;
   const i=+b.dataset.i, o=P.obj[i];
   if(o && OBJ[o].blocked){ toast(L(`Não dá para ficar em cima de ${OBJ[o].art}.`,`Nobody can stand on ${OBJ[o].art}.`),true); SFX.wrong(); return; }
   const occ=S.place.indexOf(i);
+  if(!(S.tool===-1 && occ>=0) && !(S.tool>=0 && S.hinted.has(S.tool))) pushHist();
   if(S.tool===-1){
     if(occ>=0) return;
     S.marks.has(i)?S.marks.delete(i):S.marks.add(i); SFX.mark();
@@ -1381,7 +1413,9 @@ $('#hintBtn').onclick=()=>{
   toast(L(`Dica: ${P.people[p].name} estava na linha ${((x/P.n)|0)+1}, coluna ${x%P.n+1}.`,`Hint: ${P.people[p].name} was in row ${((x/P.n)|0)+1}, column ${x%P.n+1}.`));
   renderBoard(); renderTray(); renderStats();
 };
-$('#clearBtn').onclick=()=>{ if(S.solved) return; S.place=S.place.map((x,p)=>S.hinted.has(p)?x:-1); S.marks.clear(); S.tool=0; SFX.remove(); renderAll(true); };
+$('#undoBtn').onclick=undo;
+document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!$('#scrGame').hidden){ e.preventDefault(); undo(); } });
+$('#clearBtn').onclick=()=>{ if(S.solved) return; pushHist(); S.place=S.place.map((x,p)=>S.hinted.has(p)?x:-1); S.marks.clear(); S.tool=0; SFX.remove(); renderAll(true); };
 $('#winMenuBtn').onclick=()=>{ $('#winModal').hidden=true; SFX.select(); showScreen('menu'); };
 
 /* ---------- telas ---------- */
